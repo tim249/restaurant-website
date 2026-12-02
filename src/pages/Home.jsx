@@ -15,13 +15,11 @@ function Home() {
             View our menu
           </Link>
         </div>
-
-        <img
-          className="hero-image"
-          src="/images/hero.jpg"
-          alt="A platter of grilled chicken with chips and salad"
-        />
-      </section>
+       <img
+       src={`${import.meta.env.BASE_URL}images/hero.jpg`}
+        alt="A platter of grilled chicken with chips and salad"
+          />
+         </section>
 
       <section className="hours" aria-labelledby="hours-heading">
         <h2 id="hours-heading">Opening hours</h2>
