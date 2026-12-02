@@ -1,0 +1,400 @@
+/* ---------- Basic setup ---------- */
+:root {
+  --color-text: #2b2118;
+  --color-background: #fffaf3;
+  --color-card: #ffffff;
+  --color-accent: #b5471b;
+  --color-accent-dark: #8f3612;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Page layout ---------- */
+/* Makes the footer sit at the bottom, even on short pages. */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app > main {
+  flex: 1;
+}
+
+.home,
+.page {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  background: var(--color-card);
+  border-bottom: 1px solid #eee3d3;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+}
+
+.logo {
+  color: var(--color-accent);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 0.6rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  border-bottom-color: var(--color-accent);
+}
+
+.nav-links a.active {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.5rem 1rem;
+  background: var(--color-text);
+  color: #ffffff;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+/* ---------- Homepage ---------- */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero-text {
+  flex: 1 1 300px;
+}
+
+.hero-text h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.2;
+}
+
+.welcome {
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+}
+
+.hero-image {
+  flex: 1 1 300px;
+  width: 100%;
+  max-width: 480px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover,
+.button:focus {
+  background: var(--color-accent-dark);
+}
+
+/* ---------- Opening hours ---------- */
+.hours {
+  max-width: 480px;
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: var(--color-card);
+}
+
+.hours h2 {
+  margin-top: 0;
+}
+
+.hours ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hours li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee3d3;
+}
+
+.hours li:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Small screens (phones) ---------- */
+@media (max-width: 600px) {
+  .home,
+  .page {
+    padding: 1.5rem 1rem;
+  }
+
+  .hero {
+    gap: 1.5rem;
+  }
+
+  .hero-image {
+    height: 220px;
+  }
+}
+/* ---------- Menu page ---------- */
+.menu-intro {
+  margin: 0 0 2rem;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.menu-card {
+  padding: 1.25rem;
+  border: 1px solid #eee3d3;
+  border-radius: 12px;
+  background: var(--color-card);
+}
+
+.menu-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.menu-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.menu-card p {
+  margin: 0.5rem 0 0;
+}
+
+.menu-card .price {
+  margin: 0;
+  color: var(--color-accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* ---------- Contact page ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.contact-card {
+  padding: 1.5rem;
+  border: 1px solid #eee3d3;
+  border-radius: 12px;
+  background: var(--color-card);
+}
+
+.contact-card h2 {
+  margin-top: 0;
+}
+
+.contact-card address {
+  margin-bottom: 1.25rem;
+  font-style: normal;
+}
+
+.contact-card address p {
+  margin: 0 0 0.5rem;
+}
+
+.contact-card a:not(.button) {
+  color: var(--color-accent);
+}
+
+.hours-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee3d3;
+}
+
+.hours-list li:last-child {
+  border-bottom: none;
+}
+/* ---------- Contact form ---------- */
+.contact-form-section {
+  max-width: 600px;
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 1px solid #eee3d3;
+  border-radius: 12px;
+  background: var(--color-card);
+}
+
+.contact-form-section h2 {
+  margin-top: 0;
+}
+
+.form-field {
+  margin-bottom: 1rem;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field textarea {
+  display: block;
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #cdbfae;
+  border-radius: 8px;
+  font: inherit;
+  color: var(--color-text);
+  background: #ffffff;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.contact-form button {
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.field-error {
+  margin: 0.3rem 0 0;
+  color: #a3281b;
+  font-size: 0.95rem;
+}
+
+.form-message {
+  margin: 1rem 0 0;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.form-success {
+  background: #e4f4e6;
+  color: #1d5a2a;
+}
+
+.form-error {
+  background: #fbe7e4;
+  color: #8a2217;
+}
+/* ---------- Polish and accessibility ---------- */
+.form-note {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+/* A red border marks a field with a problem (not just a color change). */
+.form-field input[aria-invalid='true'],
+.form-field textarea[aria-invalid='true'] {
+  border: 2px solid #a3281b;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .contact-form-section,
+  .contact-card {
+    padding: 1rem;
+  }
+
+  .contact-form .button {
+    width: 100%;
+  }
+}
