@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-  base: '/my-restaurant/',
+  base: '/restaurant-website/',
   plugins: [react()],
   server: {
     proxy: {
